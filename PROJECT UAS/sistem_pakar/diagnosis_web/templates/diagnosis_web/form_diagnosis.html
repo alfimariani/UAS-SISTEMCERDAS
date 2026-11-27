@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Diagnosis Siswa</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            color: #263247;
+        }
+
+        header {
+            background: #173b67;
+            color: white;
+            padding: 22px 8%;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #173b67;
+        }
+
+        p {
+            color: #667085;
+            line-height: 1.6;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #2463a6;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Sistem Pakar Akademik</h2>
+</header>
+
+<main>
+    <h1>Form Diagnosis Siswa</h1>
+
+    <p>
+        Silakan isi faktor-faktor yang berkaitan dengan
+        kegiatan belajar dan kondisi akademik siswa.
+    </p>
+
+    <p>
+        Formulir input faktor siswa akan digunakan untuk
+        melakukan analisis menggunakan metode Forward Chaining.
+    </p>
+
+    <a href="{% url 'home' %}" class="button">
+        Kembali ke Dashboard
+    </a>
+</main>
+
+</body>
+</html>

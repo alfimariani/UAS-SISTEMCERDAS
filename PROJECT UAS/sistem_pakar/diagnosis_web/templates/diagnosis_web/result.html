@@ -1,0 +1,240 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Diagnosis - Aplikasi Faktor Risiko Performa Akademik Siswa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #F0FDF4;
+            color: #263247;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .header {
+            background: #0B6623;
+            color: white;
+            padding: 22px 28px;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .header h1 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            margin-bottom: 0;
+            color: #DCFCE7;
+        }
+
+        .content {
+            background: white;
+            padding: 30px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 5px 20px #0000000d;
+        }
+
+        h2 {
+            color: #0B6623;
+            margin-top: 28px;
+        }
+
+        .result-box {
+            padding: 25px;
+            border-radius: 12px;
+            background: #F0FDF4;
+            border: 1px solid #DCFCE7;
+            margin: 20px 0;
+        }
+
+        .result-box h2 {
+            margin-top: 0;
+        }
+
+        .risk {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .rendah {
+            color: #16803C;
+        }
+
+        .sedang {
+            color: #B7791F;
+        }
+
+        .tinggi {
+            color: #C0392B;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #E2E8F0;
+            text-align: left;
+        }
+
+        th {
+            background: #DCFCE7;
+            color: #0B6623;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #FAFFFB;
+        }
+
+        ul {
+            padding-left: 22px;
+            line-height: 1.9;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 24px;
+            background: #64748B;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .button:hover {
+            background: #475569;
+        }
+
+        @media(max-width: 650px) {
+            .content {
+                padding: 18px;
+                overflow-x: auto;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .risk {
+                font-size: 26px;
+            }
+
+            th, td {
+                padding: 10px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Hasil Diagnosis Siswa</h1>
+        <p>Aplikasi Faktor Risiko Performa Akademik Siswa</p>
+    </div>
+
+    <div class="content">
+
+        <div class="result-box">
+            <h2>Tingkat Risiko Akademik</h2>
+
+            <p class="risk {{ hasil.risk_level|lower }}">
+                {{ hasil.risk_level }}
+            </p>
+
+            <p>
+                Jumlah indikator risiko:
+                <strong>{{ hasil.risk_count }}</strong>
+            </p>
+
+            <p>{{ hasil.conclusion }}</p>
+        </div>
+
+        <h2>Aturan yang Aktif</h2>
+
+        {% if hasil.activated_rules %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Kode</th>
+                    <th>Aturan</th>
+                    <th>Kesimpulan</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for rule in hasil.activated_rules %}
+                <tr>
+                    <td>{{ rule.kode }}</td>
+                    <td>{{ rule.aturan }}</td>
+                    <td>{{ rule.kesimpulan }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p>Tidak ada aturan yang aktif.</p>
+        {% endif %}
+
+        <h2>Rekomendasi</h2>
+
+        {% if hasil.recommendations %}
+        <ul>
+            {% for item in hasil.recommendations %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+            <p>Belum ada rekomendasi khusus.</p>
+        {% endif %}
+
+        <h2>Fakta yang Diperoleh</h2>
+
+        <table>
+            <tbody>
+                {% for key, value in hasil.facts.items %}
+                <tr>
+                    <td>{{ key }}</td>
+                    <td>{{ value }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{% url 'home' %}#form-diagnosis" class="button">
+            Kembali ke Form Diagnosis
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>
+```
